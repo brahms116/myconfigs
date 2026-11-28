@@ -1,13 +1,13 @@
-fish_add_path "$HOME/config/scripts"
-fish_add_path "$HOME/dev/tools"
-fish_add_path "$HOME/go/bin"
-fish_add_path "$HOME/.bin"
-fish_add_path "$ANDROID_HOME/emulator"
-fish_add_path "$ANDROID_HOME/platform-tools"
-fish_add_path "$HOME/.cargo/bin"
-fish_add_path "$HOME/.dotnet/tools"
-
 set -gx ANDROID_HOME "$HOME/Library/Android/sdk"
+
+fish_add_path --path "$HOME/config/scripts"
+fish_add_path --path "$HOME/dev/tools"
+fish_add_path --path "$HOME/go/bin"
+fish_add_path --path "$HOME/.bin"
+fish_add_path --path "$ANDROID_HOME/emulator"
+fish_add_path --path "$ANDROID_HOME/platform-tools"
+fish_add_path --path "$HOME/.cargo/bin"
+fish_add_path --path "$HOME/.dotnet/tools"
 
 set -gx fish_key_bindings fish_vi_key_bindings
 
