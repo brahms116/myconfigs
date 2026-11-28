@@ -18,10 +18,6 @@ set -gx FZF_DEFAULT_COMMAND 'rg --no-ignore --files --follow --hidden -g "!{**/n
 set -gx TOOLS_DIR "$HOME/dev/tools"
 set -gx EDITOR nvim
 
-if test -e ~/.asdf/asdf.fish
-  source ~/.asdf/asdf.fish
-end
-
 if test -e ~/.secrets.fish
   source ~/.secrets.fish
 end
