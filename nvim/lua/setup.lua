@@ -227,6 +227,10 @@ function M.setup(settings)
     capabilities = { offsetEncoding = 'utf-8' },
   })
 
+  vim.lsp.config('hls', {
+    filetypes = { 'haskell', 'lhaskell', 'cabal' },
+  })
+
   vim.lsp.config('lua_ls', {
     settings = {
       Lua = {
