@@ -44,6 +44,18 @@ function M.setup(settings)
 
   vim.keymap.set('i', 'jj', '<ESC>', setKeymapOpts)
   vim.keymap.set('i', '<ESC>', '<NOP>', setKeymapOpts)
+  vim.api.nvim_create_autocmd('TermOpen', {
+    group = vim.api.nvim_create_augroup('TerminalEscape', { clear = true }),
+    callback = function(event)
+      -- Let the fzf picker receive Ctrl-G itself.
+      if vim.b[event.buf].fzf == nil then
+        vim.keymap.set('t', '<C-g>', [[<C-\><C-n>]], {
+          buffer = event.buf,
+          desc = 'Exit terminal mode',
+        })
+      end
+    end,
+  })
   vim.keymap.set('n', '<leader>v', ':vs<CR>', setKeymapOpts)
   vim.keymap.set('n', '<C-p>', ':ls<CR>:b<Space>', setKeymapOpts)
   vim.keymap.set('n', '[d', vim.diagnostic.goto_prev)
